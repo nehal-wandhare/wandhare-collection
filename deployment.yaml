@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wandhare-deploy
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: wandhare
+  template:
+    metadata:
+      labels:
+        app: wandhare
+    spec:
+      containers:
+      - name: wandhare
+        image: nehalwandhare/wandharecollection:v70
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
